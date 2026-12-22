@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030303">
+  <meta name="description" content="Gaurav Nalavade’s AI and machine learning portfolio. Explore Natyam AI, speech research and data visualization projects.">
+  <title>Gaurav Nalavade • AI &amp; ML Developer</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./profile.js"></script>
+  <script defer src="./main.js"></script>
+  <script defer src="./portrait.js"></script>
+  <script defer src="./arcade.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to introduction</a>
+  <div class="intro" aria-hidden="true"><span class="metal">Gaurav</span></div>
+  <header id="header">
+    <a class="brand" href="#home" aria-label="Gaurav, home">
+      <img src="./assets/mark.svg" width="26" height="26" alt="">
+      <span data-name>Gaurav</span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">
+      <span>Menu</span><i></i>
+    </button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#play">Play</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="home" aria-label="Home">
+      <div class="portrait" aria-hidden="true">
+        <img id="portrait" src="./assets/portrait.webp" alt="" fetchpriority="high">
+        <canvas id="dust"></canvas>
+      </div>
+      <div class="hero-content">
+        <h1 class="metal">Portfolio</h1>
+        <div class="hero-base">
+          <p class="role"></p>
+          <a href="#about" class="scroll"><i aria-hidden="true"></i>Scroll to explore</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="space">
+      <div class="wrap bio">
+        <div class="reveal">
+          <p class="eyebrow">About me</p>
+          <h2 class="metal">Intro</h2>
+        </div>
+        <div class="about-text reveal" id="bio"></div>
+      </div>
+      <div class="tech">
+        <div class="wrap tech-head">
+          <h3 class="eyebrow">The stack</h3>
+          <button id="motion" class="icon-button" aria-label="Pause skills animation" title="Pause skills animation"><span class="pauseIcon"></span></button>
+        </div>
+        <div id="skills"></div>
+      </div>
+    </section>
+
+    <section id="services" class="wrap space">
+      <div class="service-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2 class="metal title">What I<br>can do</h2>
+      </div>
+      <div id="services-list"></div>
+    </section>
+
+    <section id="projects" class="wrap space">
+      <div class="reveal">
+        <p class="eyebrow">Projects</p>
+        <h2 class="title metal">Featured<br>work</h2>
+      </div>
+      <div id="project-list"></div>
+    </section>
+
+    <section id="play" class="wrap space">
+      <div class="reveal">
+        <p class="eyebrow">Arcade</p>
+        <h2 class="title metal">Break it if you can</h2>
+        <p id="controls">Move the paddle with your mouse, a finger or the arrow keys. Clear all the letters.</p>
+      </div>
+      <div class="game">
+        <div class="scoreboard">
+          <div>Score <b id="score">0</b></div>
+          <div class="life-counter">Lives <span id="lives" aria-label="3"><i></i><i></i><i></i></span></div>
+        </div>
+        <canvas id="board" width="960" height="510" tabindex="0" role="application" aria-label="Brick breaker. Press space to launch or pause. Use the left and right arrows to move." aria-describedby="controls"></canvas>
+        <div class="game-foot">
+          <button id="launch" type="button" class="primary">Start game</button>
+          <span id="game-state" role="status">Press space or tap the board to play</span>
+          <button type="button" id="reset" class="icon-button" aria-label="Restart game" title="Restart game">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap space">
+      <div class="contact-copy reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="title">Let’s build<br><em>something</em><br>together.</h2>
+        <div id="actions"></div>
+      </div>
+      <div id="contact-list" class="reveal"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© <span id="year"></span> <span data-name>Gaurav</span></small>
+    <a href="#home">Back to top</a>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button type="button" class="icon-button close" aria-label="Close project details">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+  <noscript><p>Please enable JavaScript for project details and the arcade game. <a href="https://github.com/Gaurav151104">Gaurav on GitHub</a></p></noscript>
+</body>
+</html>
