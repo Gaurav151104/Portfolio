@@ -175,6 +175,27 @@ h1 {
 .credentials h3, #contact-list h3 { margin-bottom: .6rem; letter-spacing: .1em; color: var(--soft); }
 .credentials p { font-size: 1rem; line-height: 1.35; margin-bottom: .25rem; font-weight: 600; }
 .credentials span { font-size: .94rem; line-height: 1.45; color: var(--soft); }
+.presentations { margin-top: clamp(4.5rem, 8vw, 8rem); }
+#papers { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+#papers article {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  align-items: baseline;
+  gap: 5%;
+  padding-block: clamp(1.5rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+#papers p { display: flex; flex-direction: column; gap: .55rem; }
+#papers strong { font-size: clamp(1.1rem,1.6vw,1.6rem); letter-spacing: -.04em; color: #ff6855; }
+#papers span { color: var(--soft); font-size: .95rem; }
+#papers h4 {
+  margin: 0;
+  font-size: clamp(1.38rem,2.15vw,2.25rem);
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
 .tech { margin-top: clamp(5rem, 9vw, 10rem); }
 .tech-head, .service-head, .scoreboard, .game-foot, footer { display: flex; justify-content: space-between; align-items: center; }
 .tech-head { margin-bottom: 1.2rem; }
@@ -229,8 +250,11 @@ details p { padding-bottom: 2rem; max-width: min(42rem, 83%); margin-left: calc(
 .art { width: 100%; position: relative; aspect-ratio: 1.8; overflow: hidden; background: #111; }
 .art img { width: 100%; height: 100%; object-fit: cover; }
 .art img.strip { height: 300%; object-fit: fill; transform-origin: 50% calc((var(--panel) + .5) * 100% / 3); transform: translateY(calc(var(--panel) * -100% / 3)) scale(1.014); }
+.art.screenshot { aspect-ratio: auto; border: 1px solid #34343b; }
+.art.screenshot img { height: auto; }
 .cover .art { transition: transform .65s; }
-.cover:hover .art { transform: scale(1.045); }
+.cover:hover .art:not(.screenshot) { transform: scale(1.045); }
+.cover:hover .screenshot { border-color: #9b9ba4; }
 .project h3, .story h3 {
   font-size: clamp(2.5rem,4.7vw,5.3rem);
   letter-spacing: -.05em;
@@ -242,7 +266,17 @@ details p { padding-bottom: 2rem; max-width: min(42rem, 83%); margin-left: calc(
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #505054; border-radius: 3rem; padding: .88rem 1.4rem; font-size: .94rem; font-weight: 600; transition: background .22s, color .22s, border-color .22s; }
 .primary { color: #080808; background: #ff5b46; border-color: transparent; }
 .primary:hover, .secondary:hover { background: #fafafa; color: #090909; border-color: transparent; }
-.project .secondary, .story .primary { margin-top: 1.6rem; }
+.project-actions, .story .primary { margin-top: 1.6rem; }
+.project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.3rem; }
+.source-link {
+  padding: .85rem 0;
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: .35rem;
+}
+.source-link:hover { color: #ff796a; }
 dialog { background: #0c0c0e; border: 1px solid #242426; border-radius: 1.1rem; width: min(40rem,91vw); max-height: 85svh; padding: 0; overscroll-behavior: contain; color: white; }
 dialog::backdrop { background: rgb(0 0 0 / 80%); backdrop-filter: blur(8px); }
 .close { font-size: 1.75rem; position: absolute; top: 1rem; right: 1rem; z-index: 2; }
@@ -298,6 +332,9 @@ footer small { font-size: inherit; color: var(--soft); }
   .brand { font-size: 1.06rem; }
   .bio, #contact, .project, .project:nth-child(even) { grid-template-columns: minmax(0,1fr); gap: 2rem; }
   .bio h2 { font-size: 28vw; }
+  #papers article { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+  #papers p { flex-direction: row; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; }
+  #papers h4 { overflow-wrap: anywhere; }
   .about-text { padding: 0; border: 0; background: transparent; }
   .about-text > p { font-size: 1.32rem; }
   .project:nth-child(even) .cover { order: 0; }

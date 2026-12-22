@@ -1,30 +1,41 @@
 // Edit this file to update the portfolio. No build or package installation is needed.
 const profile = {
   name: "Gaurav Nalavade",
-  role: "AI & ML",
+  role: "Frontend & ML",
   roleAccent: "Developer",
   email: "gauravnalavade6042@gmail.com",
   github: "https://github.com/Gaurav151104",
   linkedin: "https://linkedin.com/in/gauravnalavade1511",
   location: "Kagal, Maharashtra, India",
   bio: [
-    "I’m Gaurav, a computer science student at Rajarambapu Institute of Technology, graduating in 2027. I build models that recognize patterns in movement, speech and data.",
+    "I’m Gaurav Nalavade. I build responsive websites with React.js, HTML, CSS and JavaScript. I also work on machine learning and chatbots that answer questions about documents.",
     "My team won Smart India Hackathon 2025 with Natyam AI, an app that recognizes hand gestures in classical Indian dance."
   ],
   highlights: [
     ["Education", "B.Tech in Computer Science & Engineering", "Rajarambapu Institute of Technology, Islampur · 2023–2027 · CPI 9.03"],
-    ["Research", "Fault Detection in Collaborative Robots Using Deep Learning-Based Time Series Analysis", "Presented at ICT4SD 2026 in Goa"]
+    ["Leadership", "Technical Head, CSESA", "I organized three events for the Department of Computer Science and Engineering at RIT."]
+  ],
+  presentations: [
+    {
+      conference: "ADCIS 2026",
+      details: "9–10 October 2026",
+      title: "Dimensionality-Normalized Interpretability and Multi-Method Divergence in Multimodal Dementia Detection from Speech"
+    },
+    {
+      conference: "ICT4SD 2026",
+      details: "Goa, India",
+      title: "Fault Detection in Collaborative Robots Using Deep Learning-Based Time Series Analysis"
+    }
   ],
   skills: [
-    ["Python", "SQL", "Java", "C++", "Pandas", "DuckDB", "Parquet", "Git", "AWS EC2", "Streamlit", "Plotly"],
-    ["Machine Learning", "BERT", "YOLOv7", "MediaPipe", "XGBoost", "RAG", "Vector Embeddings", "NLP", "Deep Learning", "LLMs"]
+    ["React.js", "HTML", "CSS", "JavaScript", "Responsive Web Design", "Git", "GitHub", "Python", "SQL", "Java", "C++", "AWS EC2"],
+    ["Machine Learning", "Chatbots", "LangChain", "RAG", "Chroma", "Groq", "Vector Embeddings", "YOLOv7", "MediaPipe", "XGBoost", "Deep Learning"]
   ],
   services: [
-    ["Computer vision", "I build image datasets, extract hand landmarks with MediaPipe and train models to recognize gestures. My work on Natyam AI focused on the fine differences between dance mudras."],
-    ["Natural language processing", "I turn speech transcripts into linguistic features and BERT embeddings, then compare how well different models handle the same task."],
-    ["AI chatbots & retrieval", "I build chatbots that look up relevant passages using vector embeddings and give those passages to a language model as context for its answer."],
-    ["Machine learning", "I prepare training data, engineer features and compare models with cross-validation. My work spans speech analysis and fault detection in collaborative robots."],
-    ["Data analysis & visualization", "I use Python and SQL to clean large datasets and turn the results into interactive Streamlit dashboards with Plotly charts."]
+    ["Frontend development", "I build responsive interfaces with React.js, HTML, CSS and JavaScript. I focus on reusable components, clear navigation and layouts that work on phones and desktops."],
+    ["Machine learning", "I prepare training data, engineer features and compare models using cross-validation. My research covers speech patterns and fault detection in collaborative robots."],
+    ["Chatbots & RAG", "I build chatbots that retrieve relevant passages before answering a question. My PDF RAG Assistant shows the file, page number and supporting excerpt so readers can check each answer."],
+    ["Computer vision", "I build image datasets, extract hand landmarks with MediaPipe and train models to recognize gestures. My work on Natyam AI focused on the fine differences between dance mudras."]
   ],
   // Use a project-specific link in "url" when its source or demo is public.
   // "panel" chooses a section of the artwork. Set "image" to a local path to use a standalone image instead.
@@ -42,7 +53,7 @@ const profile = {
     },
     {
       name: "Speech", accent: "Dementia risk research",
-      category: "NLP & machine learning", year: "Ongoing", panel: 1,
+      category: "Machine learning", year: "Ongoing", panel: 1,
       alt: "A profile made from points of light and a speech waveform",
       summary: "My capstone explores whether patterns in speech can help flag early dementia risk.",
       story: [
@@ -52,15 +63,16 @@ const profile = {
       stack: ["Python", "BERT", "XGBoost", "RAG"], url: ""
     },
     {
-      name: "US Accidents", accent: "Data explorer",
-      category: "Data analysis", year: "2026", panel: 2,
-      alt: "Light trails on a multilane highway interchange at night",
-      summary: "A six-page interactive dashboard for exploring 7.7 million US accident records.",
+      name: "PDF RAG", accent: "Assistant",
+      category: "Chatbots", year: "2026", image: "./assets/pdf-rag.png",
+      alt: "PDF RAG Assistant with a three-page company policy loaded and a field for questions",
+      summary: "Ask a question across multiple PDFs and check the answer against the file, page number and original passage.",
       story: [
-        "Our team started with 46 columns of accident data. I used Pandas to fill in 3.4 million missing coordinates and standardize weather, ZIP code and time zone fields.",
-        "I stored the cleaned data in Parquet and wrote more than 100 DuckDB queries. The Streamlit dashboard brings the results together in over 40 interactive Plotly charts."
+        "I built a Streamlit chatbot for people who need to find answers in long documents. It splits each PDF into overlapping passages, creates embeddings locally with MiniLM and keeps the search index in memory with Chroma.",
+        "For each question, LangChain retrieves four relevant passages. A language model running on Groq uses them to answer. The interface shows the source pages and excerpts so readers can verify the response."
       ],
-      stack: ["Pandas", "DuckDB", "Streamlit", "Plotly"], url: ""
+      stack: ["Python", "Streamlit", "LangChain", "MiniLM", "Chroma", "Groq"],
+      url: "https://github.com/Gaurav151104/PDF-RAG-Assistant"
     }
   ]
 };

@@ -46,6 +46,13 @@
     add(line, 'p', title);
     add(line, 'span', text);
   });
+  profile.presentations.forEach(({conference, details, title}) => {
+    const entry = add($('#papers'), 'article');
+    const venue = add(entry, 'p');
+    add(venue, 'strong', conference);
+    add(venue, 'span', details);
+    add(entry, 'h4', title);
+  });
   profile.skills.forEach(skills => {
     const row = add($('#skills'), 'div', '', 'skill-row');
     const group = add(row, 'ul');
@@ -83,7 +90,9 @@
     img.src = project.image || './assets/projects.webp';
     img.alt = project.alt;
     img.loading = 'lazy';
-    if (!project.image) {
+    if (project.image) {
+      box.classList.add('screenshot');
+    } else {
       img.classList.add('strip');
       img.style.setProperty('--panel', project.panel);
     }
@@ -94,6 +103,11 @@
     if (id) title.id = id;
     add(title, 'em', project.accent);
   }
+  function projectLink(parent, project, style) {
+    if (!project.url) return;
+    const label = project.url.startsWith('https://github.com/') ? 'View on GitHub' : 'Open project';
+    link(parent, label, project.url, style).setAttribute('aria-label', label + ' — ' + project.name + ' ' + project.accent);
+  }
   function openProject(p) {
     const body = $('#detail-content');
     body.replaceChildren();
@@ -102,7 +116,7 @@
     heading(desc, p, 'detail-title');
     p.story.forEach(para => add(desc, 'p', para, 'text'));
     add(desc, 'p', p.stack.join('   ·   '), 'stack');
-    if (p.url) link(desc, 'View project', p.url, 'primary');
+    projectLink(desc, p, 'primary');
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -114,8 +128,10 @@
     const desc = add(article, 'div', '', 'project-copy');
     heading(desc, project);
     add(desc, 'p', project.summary, 'text');
-    const button = add(desc, 'button', 'View project', 'secondary');
-    button.setAttribute('aria-label', 'View project ' + project.name);
+    const actions = add(desc, 'div', '', 'project-actions');
+    const button = add(actions, 'button', 'View project', 'secondary');
+    projectLink(actions, project, 'source-link');
+    button.setAttribute('aria-label', 'View project ' + project.name + ' ' + project.accent);
     cover.onclick = button.onclick = () => openProject(project);
   });
   $('.close').onclick = () => dialog.close();
