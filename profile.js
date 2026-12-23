@@ -41,15 +41,15 @@ const profile = {
   // "panel" chooses a section of the artwork. Set "image" to a local path to use a standalone image instead.
   projects: [
     {
-      name: "Natyam AI", accent: "Mudra recognition",
-      category: "Computer vision", year: "2025", panel: 0,
-      alt: "Classical Indian dancer performing a mudra",
-      summary: "Our app recognizes hand gestures in classical Indian dance. It won Smart India Hackathon 2025.",
+      name: "SketchForge AI", accent: "Product design studio",
+      category: "Generative AI", year: "2026", image: "./assets/sketchforge.webp",
+      alt: "A sneaker split between a pencil sketch and an orange and white render",
+      summary: "Turn a sketch into a product render, then change one part without touching the rest.",
       story: [
-        "Two mudras can differ by the position of a single finger. To capture these details, I used MediaPipe to extract hand landmarks and build a custom dataset for our team.",
-        "I reduced image noise, normalized the training images and trained a YOLOv7 model. It reached about 93% accuracy on our dataset. The project won Smart India Hackathon 2025."
+        "I built a browser studio where designers can sketch a product, try different finishes and compare versions. For local AI rendering, I connected the editor to ComfyUI with Stable Diffusion and ControlNet.",
+        "I tested it on a laptop with 4 GB of VRAM. A sneaker took 31 seconds to render and 10 seconds to repaint the sole. A pixel-by-pixel check confirmed that every pixel outside the selection stayed identical."
       ],
-      stack: ["Python", "MediaPipe", "YOLOv7"], url: ""
+      stack: ["JavaScript", "Node.js", "ComfyUI", "ControlNet"], url: "https://github.com/Gaurav151104/SketchForge-AI"
     },
     {
       name: "Speech", accent: "Dementia risk research",
